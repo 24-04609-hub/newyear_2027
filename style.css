@@ -1,0 +1,985 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #08040a;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND CANVAS */
+
+#universe {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* LUXURY BORDER */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 7px;
+    border: 1px solid rgba(230, 190, 120, .3);
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* MAIN LAYOUT */
+
+.stage {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(350px, 1.5fr) minmax(250px, 1fr);
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+    padding: 50px 4%;
+}
+
+/* LEFT CODE */
+
+.code-panel {
+    width: 100%;
+    max-width: 350px;
+    justify-self: center;
+
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    line-height: 2.5;
+
+    color: #cbbdce;
+}
+
+.code-heading {
+    font-size: 14px;
+    color: #fff0fa;
+
+    border-bottom: 1px solid #604c5b;
+
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.code-line {
+    white-space: nowrap;
+}
+
+.code-line span {
+    color: #776879;
+    margin-right: 10px;
+}
+
+.code-line:nth-child(3n) {
+    color: #e5a6ce;
+}
+
+.code-line:nth-child(4n) {
+    color: #eac77e;
+}
+
+.terminal {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #604c5b;
+
+    font-size: 10px;
+    color: #cbbdce;
+}
+
+.terminal span:first-child {
+    color: #eac77e;
+}
+
+.cursor {
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* CENTER FIREWORKS */
+
+.animation-area {
+    position: relative;
+
+    width: 100%;
+    height: min(75vh, 620px);
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+#numberCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.top-star {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #ffe6a3;
+    font-size: 38px;
+
+    text-shadow: 0 0 20px #ffd76c;
+    animation: starGlow 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes starGlow {
+    from {
+        opacity: .5;
+        scale: .9;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1.15;
+    }
+}
+
+.animation-caption {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: #d9b8d3;
+
+    pointer-events: none;
+}
+
+/* RIGHT GREETING */
+
+.greeting {
+    width: 100%;
+    max-width: 390px;
+
+    justify-self: center;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #e8c68d;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.greeting h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 5vw, 85px);
+    line-height: 1.15;
+    font-weight: 400;
+
+    color: #fff0fa;
+
+    text-shadow:
+        0 0 15px rgba(255, 180, 220, .5),
+        0 0 35px rgba(255, 180, 220, .2);
+}
+
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    color: #f0d29b;
+    margin: 28px 0;
+}
+
+.ornament span {
+    width: 65px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e9c77e);
+}
+
+.ornament span:last-child {
+    transform: rotate(180deg);
+}
+
+.greeting-text {
+    color: #cbb9ca;
+    font-size: 12px;
+    line-height: 2.2;
+    font-weight: 300;
+}
+
+.year-caption {
+    color: #eac77e;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 28px;
+}
+
+/* CELEBRATE BUTTON */
+
+button {
+    background: transparent;
+
+    color: #eac77e;
+    border: 1px solid rgba(234, 199, 126, .7);
+
+    padding: 14px 20px;
+    margin-top: 28px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover {
+    background: #eac77e;
+    color: #10070e;
+
+    box-shadow: 0 0 25px #eac77e66;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+.bottom-text {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    text-align: center;
+
+    padding: 18px;
+
+    color: #806d7c;
+    font-size: 8px;
+    letter-spacing: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+
+    .stage {
+        grid-template-columns: 1fr 1.4fr;
+        padding: 55px 5%;
+    }
+
+    .greeting {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: 500px;
+    }
+
+    .code-panel {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .animation-area {
+        grid-column: 2;
+        grid-row: 1;
+        height: 450px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .stage {
+        display: flex;
+        flex-direction: column;
+
+        padding: 55px 20px 30px;
+        gap: 35px;
+    }
+
+    .greeting {
+        order: 1;
+        max-width: 100%;
+    }
+
+    .animation-area {
+        order: 2;
+
+        width: 100%;
+        height: 320px;
+        min-height: 280px;
+    }
+
+    .code-panel {
+        order: 3;
+        max-width: 340px;
+        font-size: 10px;
+    }
+
+    .greeting h1 {
+        font-size: 65px;
+    }
+
+    .eyebrow {
+        letter-spacing: 3px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .animation-area {
+        height: 260px;
+    }
+
+    .greeting h1 {
+        font-size: 55px;
+    }
+
+    .code-panel {
+        font-size: 9px;
+    }
+}
+
+
+/* =================================
+   LUXURY NEW YEAR 2027 UPGRADE
+================================= */
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 45%, #29101a 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 10%, #310b13 0%, transparent 40%),
+        linear-gradient(135deg, #080408, #13060d, #080408);
+
+    background-attachment: fixed;
+}
+
+/* GOLD BORDER */
+
+body::before {
+    border: 1px solid rgba(231, 190, 112, .4);
+    box-shadow:
+        inset 0 0 30px rgba(180, 80, 60, .05),
+        0 0 15px rgba(230, 180, 100, .08);
+}
+
+/* CODE PANEL GLASS EFFECT */
+
+.code-panel {
+    position: relative;
+    padding: 25px 20px;
+
+    background: rgba(255, 255, 255, .025);
+
+    border: 1px solid rgba(220, 180, 130, .15);
+    border-radius: 5px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, .35),
+        inset 0 0 25px rgba(255, 255, 255, .015);
+
+    backdrop-filter: blur(12px);
+
+    transition: .5s ease;
+}
+
+.code-panel:hover {
+    border-color: rgba(230, 190, 130, .4);
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, .5),
+        0 0 25px rgba(180, 90, 100, .1);
+}
+
+.code-heading {
+    color: #f8dca6;
+    letter-spacing: 2px;
+}
+
+/* ANIMATION AREA GLOW */
+
+.animation-area {
+    isolation: isolate;
+}
+
+.animation-area::before {
+    content: "";
+
+    position: absolute;
+    width: 75%;
+    aspect-ratio: 1;
+
+    background: radial-gradient(
+        circle,
+        rgba(230, 140, 90, .12),
+        rgba(220, 90, 130, .05) 45%,
+        transparent 70%
+    );
+
+    border-radius: 50%;
+    filter: blur(25px);
+
+    z-index: -1;
+    pointer-events: none;
+
+    animation: ambientGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes ambientGlow {
+    from {
+        transform: scale(.8);
+        opacity: .5;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* STAR DECORATION */
+
+.top-star {
+    color: #ffe5a0;
+
+    text-shadow:
+        0 0 10px #ffcf69,
+        0 0 25px #ffb64d,
+        0 0 50px #e48d51;
+}
+
+/* GREETING UPGRADE */
+
+.greeting {
+    padding: 30px 15px;
+    animation: greetingAppear 1.5s ease both;
+}
+
+@keyframes greetingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    color: #e8bd83;
+    letter-spacing: 6px;
+    font-size: 9px;
+}
+
+.greeting h1 {
+    color: #fff0e7;
+
+    text-shadow:
+        0 0 10px rgba(255, 190, 190, .3),
+        0 0 35px rgba(190, 70, 90, .2);
+}
+
+.greeting-text {
+    color: #d8c5cb;
+    letter-spacing: .5px;
+}
+
+/* ORNAMENT */
+
+.ornament {
+    color: #f4d39c;
+}
+
+.ornament span {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d6a75d,
+        #ffe2ad
+    );
+}
+
+/* YEAR TEXT */
+
+.year-caption {
+    color: #f4c77e;
+    text-shadow: 0 0 15px rgba(244, 199, 126, .3);
+}
+
+/* LUXURY BUTTON */
+
+button {
+    position: relative;
+    overflow: hidden;
+
+    color: #f5d69e;
+
+    border: 1px solid rgba(240, 190, 120, .65);
+
+    background: linear-gradient(
+        135deg,
+        rgba(120, 20, 35, .2),
+        rgba(40, 10, 20, .5)
+    );
+
+    border-radius: 3px;
+
+    padding: 16px 25px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+}
+
+button:hover {
+    background: linear-gradient(
+        135deg,
+        #f1d39b,
+        #c9955d
+    );
+
+    color: #210b10;
+
+    box-shadow:
+        0 0 20px rgba(255, 195, 110, .3),
+        0 0 45px rgba(255, 150, 100, .15);
+
+    letter-spacing: 3px;
+}
+
+/* FOOTER */
+
+.bottom-text {
+    color: #a98b7c;
+    letter-spacing: 5px;
+    opacity: .8;
+}
+
+/* SELECTION COLOR */
+
+::selection {
+    background: #a72e46;
+    color: white;
+}
+
+/* MOBILE POLISH */
+
+@media (max-width: 650px) {
+
+    .code-panel {
+        padding: 20px 15px;
+    }
+
+    .greeting {
+        padding: 20px 10px;
+    }
+
+    .greeting-text {
+        max-width: 300px;
+        margin: auto;
+    }
+
+    button {
+        padding: 15px 20px;
+    }
+}
+
+
+/* =================================
+   FINAL CANVAS AND RESPONSIVE FIX
+================================= */
+
+#universe {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#numberCanvas {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.animation-area {
+    position: relative;
+    isolation: isolate;
+}
+
+.animation-caption,
+.top-star {
+    z-index: 2;
+    pointer-events: none;
+}
+
+.greeting,
+.code-panel {
+    min-width: 0;
+}
+
+@media (max-width: 650px) {
+    .stage {
+        min-height: auto;
+    }
+
+    .animation-area {
+        flex-shrink: 0;
+    }
+
+    .bottom-text {
+        padding-bottom: 25px;
+        line-height: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .top-star,
+    .animation-area::before,
+    .cursor,
+    .greeting {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+    }
+}
+
+/* NEW YEAR MESSAGE CARD */
+
+.message-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 38px 30px;
+    text-align: center;
+    justify-self: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(65, 15, 30, 0.55),
+        rgba(18, 7, 15, 0.88)
+    );
+
+    border: 1px solid rgba(234, 199, 126, 0.35);
+    border-radius: 14px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 0 30px rgba(234, 199, 126, 0.035);
+
+    backdrop-filter: blur(15px);
+}
+
+.message-star {
+    color: #f4d28c;
+    font-size: 28px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 18px #eac77e;
+}
+
+.message-label {
+    color: #d9ad79;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.message-card h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    font-weight: 400;
+    color: #fff0d9;
+}
+
+.message-divider {
+    color: #eac77e;
+    margin: 18px 0;
+    font-size: 20px;
+}
+
+.message-content {
+    color: #d5c2cb;
+    font-size: 12px;
+    line-height: 2.1;
+    font-weight: 300;
+}
+
+.message-signature {
+    color: #eac77e;
+    font-family: 'Great Vibes', cursive;
+    font-size: 25px;
+    margin-top: 25px;
+}
+
+.message-card button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px 12px;
+
+    background: linear-gradient(
+        100deg,
+        #a66c48,
+        #eac77e,
+        #a66c48
+    );
+
+    color: #17090d;
+    border: none;
+    border-radius: 5px;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: .35s ease;
+}
+
+.message-card button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 28px rgba(234, 199, 126, .4);
+}
+
+@media (max-width: 650px) {
+    .message-card {
+        max-width: 420px;
+        padding: 32px 24px;
+    }
+}
+
+/* OPENABLE NEW YEAR LETTER */
+
+.card-container {
+    width: 100%;
+    max-width: 390px;
+    justify-self: center;
+    text-align: center;
+    perspective: 1000px;
+    padding: 30px 10px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 205px;
+    max-width: 100%;
+    margin: 40px auto 25px;
+    background: #5b1725;
+    border: 1px solid #c69b58;
+    border-radius: 5px;
+    box-shadow: 0 15px 45px #0008;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #681d2d;
+    border-radius: 5px;
+}
+
+.letter {
+    position: absolute;
+    z-index: 2;
+    left: 5%;
+    top: 5%;
+    width: 90%;
+    height: 90%;
+    padding: 22px 18px;
+    overflow: hidden;
+    background: #f5e8d1;
+    color: #49212a;
+    border-radius: 3px;
+    opacity: 0;
+    transform: translateY(55px);
+    transition: transform 1s ease, opacity .8s ease;
+}
+
+.letter-small {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #9c7043;
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.letter-star {
+    color: #b28a4d;
+    margin: 8px;
+}
+
+.letter p:not(.letter-small):not(.letter-signature) {
+    font-family: Georgia, serif;
+    font-size: 10px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.letter h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 24px;
+    font-weight: 400;
+    margin-top: 12px;
+}
+
+.letter-signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.envelope-front {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    background: #782538;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 5px;
+}
+
+.envelope-flap {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    background: #96364a;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top center;
+    transition: transform .8s ease;
+}
+
+.wax-seal {
+    position: absolute;
+    z-index: 5;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #f7dfaa;
+    background: #a33a45;
+    border: 1px solid #e4bd79;
+    box-shadow: 0 0 15px #0005;
+    transition: opacity .3s ease;
+}
+
+.card-caption {
+    color: #d9b77d;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin: 15px 0;
+}
+
+/* OPEN ANIMATION */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .wax-seal {
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    opacity: 1;
+    transform: translateY(-115px);
+    height: auto;
+    min-height: 340px;
+    overflow: visible;
+    z-index: 6;
+}
+
+#openMessageBtn {
+    padding: 14px 25px;
+    color: #1a0b0e;
+    background: linear-gradient(100deg, #b17b4b, #f0d49a);
+    border: none;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+#openMessageBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #eac77e66;
+}
+
+@media (max-width: 650px) {
+    .card-container {
+        max-width: 100%;
+    }
+
+    .envelope {
+        width: 280px;
+    }
+}
+
+/* KEEP CLOSE BUTTON VISIBLE */
+
+.card-container {
+    position: relative;
+    overflow: visible;
+}
+
+#openMessageBtn {
+    position: relative;
+    z-index: 20;
+    display: inline-block;
+    margin-top: 35px;
+}
+
+.envelope {
+    overflow: visible;
+}
+
+.letter {
+    overflow: hidden;
+}
+
+.envelope.open .letter {
+    overflow: visible;
+}
